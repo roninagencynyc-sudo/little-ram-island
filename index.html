@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Little Ram Island — Shelter Island, NY</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --base:#0a1726;--cream:#f5efdf;--muted:#9fb2c6;--gold:#C8A96E;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  background:var(--base);color:var(--cream);overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+.display{font-family:Georgia,'Times New Roman',serif}
+
+/* Nav */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.2rem 3rem;mix-blend-mode:difference;color:#fff;
+}
+nav .brand{font-size:.95rem;letter-spacing:2px;font-weight:600}
+nav .brand em{font-style:normal;color:var(--gold)}
+nav .links{display:flex;gap:2rem}
+nav .links a{color:#fff;text-decoration:none;font-size:.75rem;letter-spacing:1px;text-transform:uppercase;opacity:.75;transition:opacity .2s}
+nav .links a:hover{opacity:1;color:var(--gold)}
+
+/* Hero lockup on scene 1 */
+.hero-lockup{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;
+  padding:0 1.5rem;pointer-events:none;z-index:10;
+}
+.hero-lockup .eyebrow{font-size:.7rem;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:1rem;opacity:0}
+.hero-lockup h1{font-size:clamp(3rem,10vw,6rem);font-weight:400;letter-spacing:.02em;line-height:1;margin-bottom:1.2rem;opacity:0}
+.hero-lockup .stats{font-size:.85rem;color:var(--muted);letter-spacing:2px;margin-bottom:1.4rem;opacity:0}
+.hero-lockup .rule{width:0;height:1px;background:var(--gold);opacity:0}
+
+/* Scenes */
+.scene{position:relative;height:110vh;overflow:hidden}
+.scene.bg-fixed .bg{background-attachment:fixed}
+.scene .bg{
+  position:absolute;inset:0;background-size:cover;background-position:center;
+  will-change:transform;
+}
+.scene .bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,23,38,.85),rgba(10,23,38,.15) 55%,rgba(10,23,38,.55))}
+.scene .cap{
+  position:absolute;z-index:5;max-width:640px;opacity:0;transform:translateY(18px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.scene .cap.in{opacity:1;transform:translateY(0)}
+.scene .cap .display{font-size:clamp(1.6rem,3.4vw,2.6rem);font-weight:400;line-height:1.2;margin-bottom:.6rem}
+.scene .cap .sub{font-size:.85rem;color:var(--muted);letter-spacing:.5px}
+.scene .cap .rule{width:44px;height:1px;background:var(--gold);margin-bottom:1rem;transition:width .8s ease .2s}
+.scene .cap.in .rule{width:64px}
+
+/* caption positions */
+.cap-l{left:5%;bottom:18%}
+.cap-r{right:5%;bottom:18%;text-align:right}
+.cap-c{left:50%;bottom:14%;transform:translateX(-50%) translateY(18px);text-align:center}
+.cap-c.in{transform:translateX(-50%) translateY(0)}
+.cap-c .rule{margin:0 auto 1rem}
+
+/* Scene 8 slow hold */
+.scene.hold .cap{transition-duration:.9s}
+
+/* Scene 9 dusk */
+#scene-9 .bg{animation:duskpulse 8s ease-in-out infinite}
+@keyframes duskpulse{0%,100%{filter:none}50%{filter:brightness(1.06) saturate(1.05)}}
+.scene .cta{
+  display:inline-block;color:var(--gold);text-decoration:none;
+  border-bottom:1px solid var(--gold);padding-bottom:.2rem;
+  font-size:.85rem;letter-spacing:2px;text-transform:uppercase;
+}
+.scene .cta:hover{color:var(--cream);border-color:var(--cream)}
+
+/* Footer */
+footer{position:relative;text-align:center;padding:3rem 1.5rem;font-size:.75rem;color:var(--muted);letter-spacing:1px;background:var(--base)}
+footer a{color:var(--gold);text-decoration:none}
+
+/* Mobile parallax: scale instead of translate */
+@media(max-width:768px){
+  .scene .bg{background-attachment:scroll}
+  nav{padding:1rem 1.5rem}
+  nav .links{display:none}
+  .cap-l{left:8%;right:8%;bottom:14%}
+  .cap-r{left:8%;right:8%;bottom:14%;text-align:left}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="brand">LR<em>·</em>LITTLE RAM ISLAND</div>
+  <div class="links"><a href="#residence">Residence</a><a href="#inquire">Inquire</a></div>
+</nav>
+
+<!-- SCENE 1 — HERO / AERIAL -->
+<section class="scene bg-fixed" id="scene-1">
+  <div class="bg" style="background-image:url('img/scene-01.jpg')"></div>
+  <div class="hero-lockup">
+    <div class="eyebrow">Shelter Island, New York</div>
+    <h1 class="display">Little Ram&nbsp;Island</h1>
+    <div class="stats">$8,500,000 · 8 BD · 9 BA · 8,000 SQ FT · 2.2 ACRES</div>
+    <div class="rule"></div>
+  </div>
+</section>
+
+<!-- SCENE 2 — POOL -->
+<section class="scene bg-fixed" id="residence">
+  <div class="bg" style="background-image:url('img/scene-02.jpg')"></div>
+  <div class="cap cap-l"><div class="rule"></div><div class="display">A pool built to watch<br>the water.</div></div>
+</section>
+
+<!-- SCENE 3 — FACADE -->
+<section class="scene bg-fixed">
+  <div class="bg" style="background-image:url('img/scene-03.jpg')"></div>
+  <div class="cap cap-r"><div class="rule"></div><div class="display">A room built<br>for arrival.</div></div>
+</section>
+
+<!-- SCENE 4 — KITCHEN -->
+<section class="scene bg-fixed">
+  <div class="bg" style="background-image:url('img/scene-04.jpg')"></div>
+  <div class="cap cap-c"><div class="rule"></div><div class="display">Chef's kitchen.<br>Water views.</div></div>
+</section>
+
+<!-- SCENE 5 — LIVING (THE LINGER) -->
+<section class="scene bg-fixed hold">
+  <div class="bg" style="background-image:url('img/scene-05.jpg')"></div>
+  <div class="cap cap-l"><div class="rule"></div><div class="display">Open space.<br>Deep water. Quiet.</div></div>
+</section>
+
+<!-- SCENE 6 — PRIMARY BEDROOM -->
+<section class="scene bg-fixed">
+  <div class="bg" style="background-image:url('img/scene-06.jpg')"></div>
+  <div class="cap cap-c"><div class="rule"></div><div class="display">A morning that looks<br>like this.</div></div>
+</section>
+
+<!-- SCENE 7 — DETAIL -->
+<section class="scene bg-fixed">
+  <div class="bg" style="background-image:url('img/scene-07.jpg')"></div>
+  <div class="cap cap-r"><div class="rule"></div><div class="display">A gallery<br>of quiet hours.</div></div>
+</section>
+
+<!-- SCENE 8 — WATERFRONT REVEAL (PEAK) -->
+<section class="scene bg-fixed hold">
+  <div class="bg" style="background-image:url('img/scene-08.jpg')"></div>
+  <div class="cap cap-c"><div class="rule"></div><div class="display">Two acres. Deep water.<br>Yours.</div></div>
+</section>
+
+<!-- SCENE 9 — DUSK FINALE -->
+<section class="scene bg-fixed" id="scene-9">
+  <div class="bg" style="background-image:url('img/scene-09.jpg')"></div>
+  <div class="cap cap-c" id="inquire"><div class="rule"></div><div class="display">Private viewings<br>by appointment.</div><p style="margin-top:1.4rem"><a class="cta" href="mailto:jamesgalvin@roninconsultingnyc.com">Inquire →</a></p></div>
+</section>
+
+<footer>
+  <p>© 2026 · 8 Little Ram Island Dr, Shelter Island, NY · Private listing · <a href="mailto:jamesgalvin@roninconsultingnyc.com">Inquire</a></p>
+</footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js-ready');
+
+  // HERO LOCKUP reveal on load (staggered)
+  setTimeout(function(){
+    var e=document.querySelector('.hero-lockup');
+    if(!e)return;
+    var kids=e.children;
+    function show(i){
+      if(i>=kids.length)return;
+      kids[i].style.transition='opacity .7s ease, transform .7s ease, width .9s ease';
+      kids[i].style.opacity=1;
+      setTimeout(function(){show(i+1)}, kids[i].className.indexOf('rule')>-1?250:180);
+    }
+    show(0);
+  }, 600);
+
+  // INTERSECTION OBSERVER — scene captions + parallax (primary engine)
+  var caps=document.querySelectorAll('.scene .cap');
+  var scenes=document.querySelectorAll('.scene');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        var cap=entry.target.querySelector('.cap');
+        if(cap)cap.classList.add('in');
+      }
+    });
+  },{threshold:.28});
+  scenes.forEach(function(s){io.observe(s)});
+
+  // PARALLAX (desktop only) — JS enhancement, content visible without it
+  var scenes=document.querySelectorAll('.scene');
+  var ticking=false;
+  function parallax(){
+    scenes.forEach(function(s){
+      if(window.innerWidth<768)return; // mobile uses CSS background-attachment
+      var r=s.getBoundingClientRect();
+      if(r.bottom<0||r.top>window.innerHeight)return;
+      var vh=window.innerHeight;
+      var p=((r.top+r.height/2)-vh/2);
+      var bg=s.querySelector('.bg');
+      if(bg)bg.style.transform='translateY('+ (p*-0.06) +'px)';
+    });
+    ticking=false;
+  }
+  function onScroll(){if(!ticking){requestAnimationFrame(parallax);ticking=true}}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  parallax();
+})();
+</script>
+</body>
+</html>
